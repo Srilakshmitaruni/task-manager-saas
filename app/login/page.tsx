@@ -12,6 +12,11 @@ export default function LoginPage() {
   const handleLogin = async () => {
     setError("");
 
+    if (!email || !password) {
+      setError("Please fill all fields");
+      return;
+    }
+
     const res = await fetch("/api/login", {
       method: "POST",
       headers: {
@@ -26,7 +31,7 @@ export default function LoginPage() {
       localStorage.setItem("user", JSON.stringify(data));
       router.push("/");
     } else {
-      setError(data.error);
+      setError(data.error || "Login failed");
     }
   };
 
@@ -64,6 +69,16 @@ export default function LoginPage() {
           >
             Login
           </button>
+
+          <p className="text-center text-gray-600 mt-4">
+            Don’t have an account?{" "}
+            <span
+              onClick={() => router.push("/register")}
+              className="text-indigo-600 font-semibold cursor-pointer hover:underline"
+            >
+              Register
+            </span>
+          </p>
         </div>
       </div>
     </div>
